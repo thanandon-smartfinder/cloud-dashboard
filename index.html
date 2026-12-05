@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
+<html lang="th"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SORASO — Executive Cloud Service Dashboard FY2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Kanit:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -253,24 +252,24 @@
     <div class="action-btn-group">
       <div class="upload-btn-wrapper">
         <button class="btn-upload">📁 Upload Excel Update</button>
-        <input type="file" id="fileUploader" accept=".xlsx, .xls, .csv" />
+        <input type="file" id="fileUploader" accept=".xlsx, .xls, .csv">
       </div>
       <button class="btn-download" id="downloadBtn">📥 Download P&amp;L Excel</button>
       <button class="btn-download" id="saveAsDefaultBtn">💾 Save as New Default File</button>
     </div>
   </div>
 
-  <div class="scope-note" id="scopeNote">Cloud Service P&amp;L — วิเคราะห์รายได้ ค่าใช้จ่ายโครงสร้างพื้นฐาน และกำไรสุทธิการให้บริการ Cloud</div>
+  <div class="scope-note" id="scopeNote">Cloud Service P&amp;L — รวมทุกผลิตภัณฑ์ Cloud Service และต้นทุนพัฒนาระบบภายใน Smart Finder</div>
 
   <div class="range-bar" id="rangeBar">
     <span class="range-title">Date Range:</span>
     <span class="sep">From</span>
-    <select id="fromMonth"></select>
+    <select id="fromMonth"><option value="0">Jan 2026</option><option value="1">Feb 2026</option><option value="2">Mar 2026</option><option value="3">Apr 2026</option><option value="4">May 2026</option><option value="5">Jun 2026</option><option value="6">Jul 2026</option><option value="7">Aug 2026</option><option value="8">Sep 2026</option></select>
     <span class="sep">to</span>
-    <select id="toMonth"></select>
+    <select id="toMonth"><option value="0">Jan 2026</option><option value="1">Feb 2026</option><option value="2">Mar 2026</option><option value="3">Apr 2026</option><option value="4">May 2026</option><option value="5">Jun 2026</option><option value="6">Jul 2026</option><option value="7">Aug 2026</option><option value="8">Sep 2026</option></select>
     <button id="applyRange">Apply Range</button>
     <button id="resetRange">Reset (Full YTD)</button>
-    <span class="range-note" id="rangeNote"></span>
+    <span class="range-note" id="rangeNote">Showing: Jan–Sep 2026</span>
   </div>
 </header>
 
@@ -278,29 +277,29 @@
 
   <div class="kpi-row">
     <div class="kpi">
-      <div class="label" id="kpiBankLabel">Aug Net Profit</div>
-      <div class="value" id="kpiBankValue">฿208,607</div>
-      <div class="delta pos" id="kpiBankDelta">▲ Net Margin: 39.4%</div>
+      <div class="label" id="kpiBankLabel" style="color: var(--maroon);">Sep Net Profit</div>
+      <div class="value" id="kpiBankValue" style="color: var(--maroon);">฿294,218</div>
+      <div class="delta pos" id="kpiBankDelta">▲ Net Margin: 45.8%</div>
     </div>
     <div class="kpi">
-      <div class="label" id="kpiReceiptsLabel">Cloud Revenue (YTD)</div>
-      <div class="value" id="kpiReceiptsValue">฿3,879,106</div>
-      <div class="delta flat" id="kpiReceiptsDelta">Aug ฿528,899</div>
+      <div class="label" id="kpiReceiptsLabel" style="color: var(--purple);">Cloud Revenue (Jan–Sep 2026)</div>
+      <div class="value" id="kpiReceiptsValue" style="color: var(--purple);">฿4,521,505</div>
+      <div class="delta flat" id="kpiReceiptsDelta">Sep ฿642,399</div>
     </div>
     <div class="kpi">
-      <div class="label" id="kpiPaidLabel">Cloud Expenses (YTD)</div>
-      <div class="value" id="kpiPaidValue">฿2,196,507</div>
-      <div class="delta flat" id="kpiPaidDelta">Aug ฿320,292</div>
+      <div class="label" id="kpiPaidLabel" style="color: var(--red);">Cloud Expenses (Jan–Sep 2026)</div>
+      <div class="value" id="kpiPaidValue" style="color: var(--red);">฿2,545,084</div>
+      <div class="delta flat" id="kpiPaidDelta">Sep ฿348,181</div>
     </div>
     <div class="kpi">
-      <div class="label" id="kpiJulNetLabel">Aug Net Profit Margin</div>
-      <div class="value" id="kpiJulNetValue">39.4%</div>
-      <div class="delta pos" id="kpiJulNetDelta">▲ Net Profit ฿208,607</div>
+      <div class="label" id="kpiJulNetLabel">Sep Net Profit Margin</div>
+      <div class="value" id="kpiJulNetValue" style="color: var(--ink);">45.8%</div>
+      <div class="delta pos" id="kpiJulNetDelta">▲ Net Profit ฿294,218</div>
     </div>
     <div class="kpi">
-      <div class="label" id="kpiYtdNetLabel">Net Profit (YTD)</div>
-      <div class="value" id="kpiYtdNetValue">฿1,682,599</div>
-      <div class="delta pos" id="kpiYtdNetDelta">▲ +vs 2025</div>
+      <div class="label" id="kpiYtdNetLabel">Net Profit (Jan–Sep 2026)</div>
+      <div class="value" id="kpiYtdNetValue" style="color: var(--maroon);">฿1,976,421</div>
+      <div class="delta pos" id="kpiYtdNetDelta">▲ 262.2% vs 2025 (฿545,695)</div>
     </div>
   </div>
 
@@ -308,13 +307,13 @@
     <div class="card">
       <div class="card-head">
         <div>
-          <h3 id="mainChartTitle">Monthly Cloud Performance — All, Jan–Aug 2026</h3>
+          <h3 id="mainChartTitle">Monthly Cloud Performance — All, Jan–Sep 2026</h3>
           <div class="desc" id="mainChartDesc">Cloud Revenue vs. Costs by month, with net profit overlay</div>
         </div>
         <div class="legend-note">THB</div>
       </div>
       <div class="chart-wrap" style="height:310px;">
-        <canvas id="mainChart"></canvas>
+        <canvas id="mainChart" width="888" height="387" style="display: block; box-sizing: border-box; height: 310px; width: 711px;"></canvas>
       </div>
     </div>
 
@@ -326,20 +325,20 @@
         </div>
       </div>
       <div class="chart-wrap" style="height:310px;">
-        <canvas id="subChart"></canvas>
+        <canvas id="subChart" width="642" height="387" style="display: block; box-sizing: border-box; height: 310px; width: 513px;"></canvas>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
         <div>
-          <h3 id="catChart1Title">Revenue Breakdown by Product Line</h3>
-          <div class="desc" id="catChart1Desc">Jan–Aug 2026 · Ranked by Product Contributions</div>
+          <h3 id="catChart1Title">Revenue Breakdown by Product Line — All</h3>
+          <div class="desc" id="catChart1Desc">Jan–Sep 2026 · Product Contributions, ranked</div>
         </div>
-        <div class="legend-note" id="catChart1TotalNote">Total ฿3,879,106</div>
+        <div class="legend-note" id="catChart1TotalNote">Total ฿4,521,505 (▲ 74.9% vs 2025)</div>
       </div>
       <div class="chart-wrap" style="height:280px;">
-        <canvas id="catChart1" style="display:block;"></canvas>
+        <canvas id="catChart1" style="display: block; box-sizing: border-box; height: 280px; width: 711px;" width="888" height="350"></canvas>
         <div class="empty-note" id="catChart1EmptyNote" style="display:none;"></div>
       </div>
     </div>
@@ -347,23 +346,67 @@
     <div class="card">
       <div class="card-head">
         <div>
-          <h3 id="catChart2Title">Cloud Infrastructure Expenses</h3>
-          <div class="desc" id="catChart2Desc">Jan–Aug 2026 · Total Expenses ฿2,196,507</div>
+          <h3 id="catChart2Title">Cloud Expense Structure — All</h3>
+          <div class="desc" id="catChart2Desc">Jan–Sep 2026 · Total Cloud Costs ฿2,545,084 (▲ 24.8% vs 2025)</div>
         </div>
       </div>
       <div class="chart-wrap" style="height:280px;">
-        <canvas id="catChart2"></canvas>
+        <canvas id="catChart2" width="642" height="350" style="display: block; box-sizing: border-box; height: 280px; width: 513px;"></canvas>
       </div>
     </div>
 
     <div class="card full">
-      <h3 id="tableTitle">Monthly Cloud P&amp;L Financial Detail — 2026</h3>
+      <h3 id="tableTitle">Monthly Cloud P&amp;L Detail — All, Jan–Sep 2026</h3>
       <div class="desc" id="tableDesc">Revenue, Cloud Costs, Net Profit and Net Profit Margin</div>
       <table class="detail" id="detailTable">
         <thead>
-          <tr id="detailHeadRow"></tr>
+          <tr id="detailHeadRow"><th>Month</th>
+    <th>Cloud Revenue</th>
+    <th>Total Cloud Cost</th>
+    <th>Net Profit</th>
+    <th id="closingHeader">Net Profit Margin</th></tr>
         </thead>
-        <tbody></tbody>
+        <tbody><tr><td>Jan</td>
+      <td style="color:#4D2773;">฿438,450</td>
+      <td style="color:#931914;">฿252,663</td>
+      <td class="pos-num">฿185,788</td>
+      <td>42.4%</td></tr><tr><td>Feb</td>
+      <td style="color:#4D2773;">฿414,450</td>
+      <td style="color:#931914;">฿239,053</td>
+      <td class="pos-num">฿175,397</td>
+      <td>42.3%</td></tr><tr><td>Mar</td>
+      <td style="color:#4D2773;">฿418,450</td>
+      <td style="color:#931914;">฿252,293</td>
+      <td class="pos-num">฿166,157</td>
+      <td>39.7%</td></tr><tr><td>Apr</td>
+      <td style="color:#4D2773;">฿591,828</td>
+      <td style="color:#931914;">฿258,005</td>
+      <td class="pos-num">฿333,823</td>
+      <td>56.4%</td></tr><tr><td>May</td>
+      <td style="color:#4D2773;">฿467,065</td>
+      <td style="color:#931914;">฿264,008</td>
+      <td class="pos-num">฿203,058</td>
+      <td>43.5%</td></tr><tr><td>Jun</td>
+      <td style="color:#4D2773;">฿513,065</td>
+      <td style="color:#931914;">฿302,180</td>
+      <td class="pos-num">฿210,885</td>
+      <td>41.1%</td></tr><tr><td>Jul</td>
+      <td style="color:#4D2773;">฿506,899</td>
+      <td style="color:#931914;">฿308,410</td>
+      <td class="pos-num">฿198,489</td>
+      <td>39.2%</td></tr><tr><td>Aug</td>
+      <td style="color:#4D2773;">฿528,899</td>
+      <td style="color:#931914;">฿320,292</td>
+      <td class="pos-num">฿208,607</td>
+      <td>39.4%</td></tr><tr><td>Sep</td>
+      <td style="color:#4D2773;">฿642,399</td>
+      <td style="color:#931914;">฿348,181</td>
+      <td class="pos-num">฿294,218</td>
+      <td>45.8%</td></tr><tr><td>Total</td>
+    <td style="color:#4D2773; font-weight:700;">฿4,521,505</td>
+    <td style="color:#931914; font-weight:700;">฿2,545,084</td>
+    <td class="pos-num">฿1,976,421</td>
+    <td>43.7%</td></tr></tbody>
       </table>
     </div>
 
@@ -377,70 +420,70 @@
 Chart.defaults.font.family = "'Montserrat', 'Kanit', sans-serif";
 Chart.defaults.color = '#6E6579';
 
-let months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
+let months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
 
-// Actual Cloud Service 2026 P&L Data — Sheet 'Cloud 2026' (updated 27-Oct-2026, through Sep close)
-let receiptsAll = [438450.00, 414450.00, 418450.00, 591828.00, 467065.33, 513065.33, 506898.67, 528898.67, 642398.67];
-let paidoutAll  = [252662.50, 239053.23, 252292.78, 258004.61, 264007.61, 302180.45, 308410.12, 320291.66, 348180.80];
-let netAll      = [185787.50, 175396.77, 166157.22, 333823.39, 203057.72, 210884.88, 198488.55, 208607.01, 294217.87];
+// Actual Cloud Service 2026 P&L Data — Sheet 'Cloud 2026' (Jan–Sep from 'Cloud 2026' sheet, updated 27-Oct-2026; Oct-2026 added 05-Dec-2026 from SORASO Cloud P&L system, period closed)
+let receiptsAll = [438450.00, 414450.00, 418450.00, 591828.00, 467065.33, 513065.33, 506898.67, 528898.67, 642398.67, 589432.01];
+let paidoutAll  = [252662.50, 239053.23, 252292.78, 258004.61, 264007.61, 302180.45, 308410.12, 320291.66, 348180.80, 394488.52];
+let netAll      = [185787.50, 175396.77, 166157.22, 333823.39, 203057.72, 210884.88, 198488.55, 208607.01, 294217.87, 194943.49];
 
 let receiptsOp = receiptsAll;
-let paidoutOp  = [225457.69, 210139.63, 224874.26, 231501.71, 236716.57, 272984.58, 280663.81, 291734.51, 317877.95]; // Direct Costs Only
-let netOp      = [212992.31, 204310.37, 193575.74, 360326.29, 230348.76, 240080.75, 226234.86, 237164.16, 324520.72]; // Gross Profit
+let paidoutOp  = [225457.69, 210139.63, 224874.26, 231501.71, 236716.57, 272984.58, 280663.81, 291734.51, 317877.95, 365026.70]; // Direct Costs Only
+let netOp      = [212992.31, 204310.37, 193575.74, 360326.29, 230348.76, 240080.75, 226234.86, 237164.16, 324520.72, 224405.31]; // Gross Profit
 
-let receiptsNonOp = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-let paidoutNonOp  = [27204.81, 28913.60, 27418.53, 26502.90, 27291.04, 29195.37, 27746.31, 28557.15, 30302.85]; // SF Internal Costs
-let netNonOp      = [-27204.81, -28913.60, -27418.53, -26502.90, -27291.04, -29195.37, -27746.31, -28557.15, -30302.85];
+let receiptsNonOp = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+let paidoutNonOp  = [27204.81, 28913.60, 27418.53, 26502.90, 27291.04, 29195.37, 27746.31, 28557.15, 30302.85, 29461.82]; // SF Internal Costs
+let netNonOp      = [-27204.81, -28913.60, -27418.53, -26502.90, -27291.04, -29195.37, -27746.31, -28557.15, -30302.85, -29461.82];
 
 // Actual Cloud Service 2025 P&L Data — Sheet 'Cloud 2025' (aligned Jan–Sep for YoY)
-let receipts2025 = [392583.78, 213700.00, 238200.00, 258700.00, 280950.00, 269050.00, 303850.00, 307950.00, 320200.00];
-let paidout2025  = [214247.21, 194825.83, 233181.00, 228225.00, 238906.00, 245068.50, 262050.98, 207692.49, 215291.91];
-let netAll2025   = [178336.57, 18874.17, 5019.00, 30475.00, 42044.00, 23981.50, 41799.02, 100257.51, 104908.09];
+let receipts2025 = [392583.78, 213700.00, 238200.00, 258700.00, 280950.00, 269050.00, 303850.00, 307950.00, 320200.00, 366700.00];
+let paidout2025  = [214247.21, 194825.83, 233181.00, 228225.00, 238906.00, 245068.50, 262050.98, 207692.49, 215291.91, 230028.61];
+let netAll2025   = [178336.57, 18874.17, 5019.00, 30475.00, 42044.00, 23981.50, 41799.02, 100257.51, 104908.09, 136671.39];
 // 2025 cost split — 'Total Cost of sale' (direct/op) vs 'Total Cost Smart Finder' (internal/nonop); sums to paidout2025
-let paidoutOp2025    = [194033.31, 174433.07, 210469.89, 206475.00, 219582.73, 221103.36, 236235.95, 186770.52, 194777.98];
-let paidoutNonOp2025 = [20213.90, 20392.76, 22711.11, 21750.00, 19323.27, 23965.15, 25815.03, 20921.97, 20513.93];
+let paidoutOp2025    = [194033.31, 174433.07, 210469.89, 206475.00, 219582.73, 221103.36, 236235.95, 186770.52, 194777.98, 205203.22];
+let paidoutNonOp2025 = [20213.90, 20392.76, 22711.11, 21750.00, 19323.27, 23965.15, 25815.03, 20921.97, 20513.93, 24825.39];
 
 // 2025 category-level breakdown — from the "Cloud Profit and Loss Report" block added to the 'Cloud 2025'
 // sheet on 03-Nov-26, same category labels as revenueCategoryMap/detailedExpenseItems (2026), Jan–Sep.
 let revenueCategoryMap2025 = [
-  { label: 'Cloud PMS', monthly: [353193.78, 170310.00, 194810.00, 191810.00, 212810.00, 200910.00, 231710.00, 235810.00, 248060.00] },
-  { label: 'Cloud BOS', monthly: [39390.00, 43390.00, 43390.00, 66890.00, 68140.00, 68140.00, 72140.00, 72140.00, 72140.00] },
-  { label: 'Subscription PMS', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-  { label: 'SORASO ONE', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0] },
-  { label: 'Subscription BOS', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+  { label: 'Cloud PMS', monthly: [353193.78, 170310.00, 194810.00, 191810.00, 212810.00, 200910.00, 231710.00, 235810.00, 248060.00, 262060.00] },
+  { label: 'Cloud BOS', monthly: [39390.00, 43390.00, 43390.00, 66890.00, 68140.00, 68140.00, 72140.00, 72140.00, 72140.00, 68140.00] },
+  { label: 'Subscription PMS', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0, 30000.00] },
+  { label: 'SORASO ONE', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0, 4500.00] },
+  { label: 'Subscription BOS', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.00] }
 ];
-let acctPMS2025    = [123686.73, 107408.44, 127916.47, 123641.40, 125876.60, 110361.29, 115336.57, 120128.47, 117972.45];
-let acctBOS2025    = [47954.01, 44707.57, 55561.99, 58420.83, 69655.89, 85742.28, 90648.19, 42265.27, 44099.90];
-let acctSoraso2025 = [0, 0, 0, 0, 0, 0, 0, 0, 7532.67];
-let acctSubPMS2025 = [16625.02, 16887.33, 21170.02, 18618.65, 18558.00, 19139.52, 21562.39, 19169.20, 19980.80];
-let acctSubBOS2025 = [5767.55, 5429.73, 5821.41, 5794.12, 5492.24, 5860.27, 8688.80, 5207.58, 5192.16];
+let acctPMS2025    = [123686.73, 107408.44, 127916.47, 123641.40, 125876.60, 110361.29, 115336.57, 120128.47, 117972.45, 116077.33];
+let acctBOS2025    = [47954.01, 44707.57, 55561.99, 58420.83, 69655.89, 85742.28, 90648.19, 42265.27, 44099.90, 48439.04];
+let acctSoraso2025 = [0, 0, 0, 0, 0, 0, 0, 0, 7532.67, 13282.52];
+let acctSubPMS2025 = [16625.02, 16887.33, 21170.02, 18618.65, 18558.00, 19139.52, 21562.39, 19169.20, 19980.80, 22040.25];
+let acctSubBOS2025 = [5767.55, 5429.73, 5821.41, 5794.12, 5492.24, 5860.27, 8688.80, 5207.58, 5192.16, 5364.08];
 
 // Expense Categories — Cost 2026
-let acctPMS      = [136833.26, 113400.56, 119984.47, 135264.45, 132416.77, 161091.47, 168900.06, 175238.32, 189984.91];
-let acctBOS      = [39680.01, 53095.42, 53213.65, 38226.16, 46027.59, 59938.59, 58679.02, 63110.93, 71802.30];
-let acctSoraso   = [16670.20, 17402.21, 21367.62, 24875.29, 23132.10, 11670.20, 11387.31, 11042.68, 10924.87];
-let acctSubPMS   = [27050.88, 21206.20, 24885.74, 29072.81, 31031.94, 35702.89, 37318.20, 39484.96, 42632.00];
-let acctSubBOS   = [5223.34, 5035.24, 5422.78, 4063.00, 4108.17, 4581.43, 4379.22, 2857.62, 2533.87];
-let acctSFInternal=[27204.81, 28913.60, 27418.53, 26502.90, 27291.04, 29195.37, 27746.31, 28557.15, 30302.85];
+let acctPMS      = [136833.26, 113400.56, 119984.47, 135264.45, 132416.77, 161091.47, 168900.06, 175238.32, 189984.91, 220686.25];
+let acctBOS      = [39680.01, 53095.42, 53213.65, 38226.16, 46027.59, 59938.59, 58679.02, 63110.93, 71802.30, 82579.74];
+let acctSoraso   = [16670.20, 17402.21, 21367.62, 24875.29, 23132.10, 11670.20, 11387.31, 11042.68, 10924.87, 11223.90];
+let acctSubPMS   = [27050.88, 21206.20, 24885.74, 29072.81, 31031.94, 35702.89, 37318.20, 39484.96, 42632.00, 48046.58];
+let acctSubBOS   = [5223.34, 5035.24, 5422.78, 4063.00, 4108.17, 4581.43, 4379.22, 2857.62, 2533.87, 2490.23];
+let acctSFInternal=[27204.81, 28913.60, 27418.53, 26502.90, 27291.04, 29195.37, 27746.31, 28557.15, 30302.85, 29461.82];
 
 let revenueCategoryMap = [
-  { label: 'Cloud PMS', monthly: [301810.00, 284810.00, 283810.00, 425188.00, 320925.33, 352425.33, 350758.67, 365758.67, 387258.67] },
-  { label: 'Cloud BOS', monthly: [83640.00, 74640.00, 74640.00, 98640.00, 73640.00, 85640.00, 85640.00, 88640.00, 110140.00] },
-  { label: 'Subscription PMS', monthly: [40000.00, 42000.00, 44000.00, 46000.00, 52000.00, 56000.00, 52000.00, 54000.00, 128000.00] },
-  { label: 'SORASO ONE', monthly: [9000.00, 9000.00, 12000.00, 18000.00, 16500.00, 15000.00, 16500.00, 16500.00, 15000.00] },
-  { label: 'Subscription BOS', monthly: [4000.00, 4000.00, 4000.00, 4000.00, 4000.00, 4000.00, 2000.00, 4000.00, 2000.00] }
+  { label: 'Cloud PMS', monthly: [301810.00, 284810.00, 283810.00, 425188.00, 320925.33, 352425.33, 350758.67, 365758.67, 387258.67, 402375.34] },
+  { label: 'Cloud BOS', monthly: [83640.00, 74640.00, 74640.00, 98640.00, 73640.00, 85640.00, 85640.00, 88640.00, 110140.00, 109056.67] },
+  { label: 'Subscription PMS', monthly: [40000.00, 42000.00, 44000.00, 46000.00, 52000.00, 56000.00, 52000.00, 54000.00, 128000.00, 61000.00] },
+  { label: 'SORASO ONE', monthly: [9000.00, 9000.00, 12000.00, 18000.00, 16500.00, 15000.00, 16500.00, 16500.00, 15000.00, 15000.00] },
+  { label: 'Subscription BOS', monthly: [4000.00, 4000.00, 4000.00, 4000.00, 4000.00, 4000.00, 2000.00, 4000.00, 2000.00, 2000.00] }
 ];
 
 let detailedExpenseItems = [
   { label: 'Azure Cloud Infrastructure - PMS', type: 'op', monthly: acctPMS },
   { label: 'Azure Cloud Infrastructure - BOS', type: 'op', monthly: acctBOS },
   { label: 'Subscription Cloud PMS', type: 'op', monthly: acctSubPMS },
-  { label: 'Smart Finder Development Environment', type: 'nonop', monthly: [11433.91, 14766.24, 12287.74, 11434.53, 11851.89, 12102.07, 10208.58, 9977.52, 10515.85] },
-  { label: 'Smart PMS AR Accounting Server', type: 'nonop', monthly: [7960.15, 6946.30, 7135.28, 7308.88, 7635.26, 7550.21, 8917.10, 9936.41, 0] },
+  { label: 'Smart Finder Development Environment', type: 'nonop', monthly: [11433.91, 14766.24, 12287.74, 11434.53, 11851.89, 12102.07, 10208.58, 9977.52, 10515.85, 10325.51] },
+  { label: 'Smart PMS AR Accounting Server', type: 'nonop', monthly: [7960.15, 6946.30, 7135.28, 7308.88, 7635.26, 7550.21, 8917.10, 9936.41, 0, 0] },
   { label: 'SORASO ONE Cloud Platform', type: 'op', monthly: acctSoraso },
-  { label: 'SORASO Demo & Sandbox Environments', type: 'nonop', monthly: [4506.80, 4184.35, 4609.55, 4474.13, 4596.57, 6060.94, 5015.56, 5076.35, 6003.37] },
-  { label: 'Demo FFY USA Server', type: 'nonop', monthly: [3303.95, 3016.71, 3385.96, 3285.36, 3207.32, 3482.15, 3605.07, 3566.87, 3515.12] },
-  { label: 'Smart Finder Data (smfdata)', type: 'nonop', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 10268.51] },
+  { label: 'SORASO Demo & Sandbox Environments', type: 'nonop', monthly: [4506.80, 4184.35, 4609.55, 4474.13, 4596.57, 6060.94, 5015.56, 5076.35, 6003.37, 4986.00] },
+  { label: 'Demo FFY USA Server', type: 'nonop', monthly: [3303.95, 3016.71, 3385.96, 3285.36, 3207.32, 3482.15, 3605.07, 3566.87, 3515.12, 3622.17] },
+  { label: 'Smart Finder Data (smfdata)', type: 'nonop', monthly: [0, 0, 0, 0, 0, 0, 0, 0, 10268.51, 10528.14] },
   { label: 'Subscription Cloud BOS', type: 'op', monthly: acctSubBOS }
 ];
 
@@ -1311,5 +1354,6 @@ updateDropdowns();
 render();
 </script>
 
-</body>
-</html>
+
+
+</body></html>
